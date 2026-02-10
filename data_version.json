@@ -1,0 +1,25 @@
+{
+    "version": "2.0.0",
+    "dataset": {
+        "source": "TMDB API (The Movie Database)",
+        "genres": ["Science Fiction"],
+        "media_types": ["movie", "tv"],
+        "date_range": {
+            "earliest": "1900-01-01",
+            "latest": "2026-12-31"
+        },
+        "last_updated": "2025-01-15"
+    },
+    "index": {
+        "type": "FAISS",
+        "embedding_model": "BAAI/bge-small-en-v1.5",
+        "embedding_dim": 384,
+        "chunk_types": ["metadata", "genre", "plot_short", "plot_long", "reception"]
+    },
+    "model": {
+        "name": "Phi-3.5-mini-instruct",
+        "quantization": "Q4_K_M",
+        "size_gb": 2.2
+    },
+    "notes": "Data includes movies and TV series tagged as sci-fi on TMDB. Reception summaries are synthetically generated from vote data."
+}

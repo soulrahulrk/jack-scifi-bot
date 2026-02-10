@@ -1,0 +1,9 @@
+streamlit>=1.31.0
+llama-cpp-python>=0.2.50
+sentence-transformers>=2.2.0
+faiss-cpu>=1.7.4
+requests
+python-dotenv
+wikipedia-api
+pandas
+huggingface-hub

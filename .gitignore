@@ -1,0 +1,36 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Environment variables
+.env
+
+# Generated data
+data/scifi.db
+scifi.db
+data/chunks.json
+data/imdb/
+
+# Logs (generated)
+logs/
+
+# Model files (too large for git)
+models/
+*.gguf
+
+# Vector store (generated)
+vectorstore/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
