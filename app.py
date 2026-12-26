@@ -214,6 +214,39 @@ st.markdown("""
     }
     .thinking-dots span:nth-child(2) { animation-delay: 0.2s; }
     .thinking-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+    .stApp { --brand:#c3a7ff; --card-line:color-mix(in srgb,currentColor 14%, transparent); }
+    [data-testid="stMainBlockContainer"] {max-width:1260px; padding-top:4.5rem;}
+    [data-testid="stSidebar"] {border-right:1px solid var(--card-line)}
+    [data-testid="stSidebar"] h2 {font-size:1.25rem; letter-spacing:-.03em}
+    .stApp h1,.stApp h2,.stApp h3{letter-spacing:-.035em;line-height:1.2;text-wrap:balance}
+    [data-testid="stMetric"] {border:1px solid var(--card-line);padding:1.1rem;border-radius:16px;background:color-mix(in srgb,var(--brand) 5%,transparent)}
+    [data-testid="stMetricValue"]{font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+    .stApp .stButton>button,.stApp .stDownloadButton>button{min-height:44px;border-radius:10px;font-weight:600}
+    .stApp .stTabs [role="tab"]{padding:0 14px;min-height:44px}
+    .stApp .stTabs [aria-selected="true"]{color:var(--brand);font-weight:650}
+    .stApp .stTabs [data-baseweb="tab-highlight"]{background:var(--brand)}
+    .studio-head{background:#151429;border-radius:22px;padding:clamp(22px,4vw,48px);margin:0 0 20px;overflow:hidden}
+    .stApp .studio-head h1{color:white!important;font-size:clamp(29px,4vw,50px)!important;padding:8px 0 12px;letter-spacing:-.045em}
+    .studio-head p{color:#f2f5ff;font-size:16px;margin:0;max-width:620px}
+    .studio-head strong{font-size:12px;letter-spacing:.11em;color:#e6eeff;text-transform:uppercase}
+    @media(max-width:620px){[data-testid="stMainBlockContainer"]{padding-inline:1rem}.stApp .stTabs [role="tab"]{padding-inline:8px}}
+    @media(prefers-reduced-motion:reduce){.stApp *{transition:none!important;animation:none!important}}
+
+    .stApp{background:radial-gradient(ellipse at 65% 20%,#251c43,transparent 54%),#090a16;color:#f0efff}
+    .stApp [data-testid="stSidebar"]{background:#101121;color:#f2f2ff}
+    .stApp .stChatMessage{background:#18182d;color:#f4f2ff;border:1px solid #393955;padding:20px;border-radius:18px}
+    .stApp .stChatMessage p,.stApp [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p{color:#e2e2f4}
+    .stApp .jack-hero{position:relative;isolation:isolate;padding:clamp(24px,6vw,78px) 24px;text-align:center;overflow:hidden;border-radius:24px;background:radial-gradient(#afa1fc44 1px,transparent 1px) 0 0/27px 27px,#0d0d1b}
+    .jack-hero:before{content:"";position:absolute;top:15%;right:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle at 65% 65%,#0e0d21 31%,#493074 54%,#ae8df5 68%,#e5e5ff);opacity:.65;z-index:-1;mask-image:linear-gradient(black,transparent 80%)}
+    .stApp .jack-hero h1{font-size:clamp(36px,5vw,64px);color:white;padding:12px}
+    .stApp .jack-hero p{color:#cac6ea;font-size:17px;max-width:460px;margin:auto}
+    .stApp .jack-hero strong{color:#cfbaff;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+    .stApp .stButton>button,.stApp .source-tag{background:#24213d;color:#efeaff;border-color:#473e71}
+    .stApp .stButton>button:hover{background:#433871}
+    .stApp .metric-card{border-radius:14px;background:#1a192f;border:1px solid #353151}
+    .stApp .metric-value{color:#cebbff}.stApp .metric-label{color:#beb9d7;font-size:13px}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -434,19 +467,10 @@ def main():
     # Welcome screen
     if not st.session_state.chat_history.messages:
         st.markdown("""
-        <div style='text-align: center; padding: 50px 20px;'>
-            <div class='jack-avatar' style='margin: 0 auto; width: 80px; height: 80px; font-size: 2.5rem;'>🤖</div>
-            <h1 style='font-size: 2.8rem; margin: 15px 0 5px 0;'>Hey, I'm Jack!</h1>
-            <p style='color: #6a9adf; font-size: 1.2rem; margin: 0;'>Your Sci-Fi Movie Expert</p>
-            <p style='color: #888; font-size: 0.95rem; max-width: 400px; margin: 15px auto;'>
-                Ask me anything about sci-fi movies and TV shows — from classics to 2026 releases.
-            </p>
-            <div style='margin-top: 25px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 500px; margin: 25px auto;'>
-                <span style='background: rgba(42, 74, 127, 0.3); padding: 8px 16px; border-radius: 20px; color: #8ab4ff; font-size: 0.85rem;'>🎬 Movie plots</span>
-                <span style='background: rgba(42, 74, 127, 0.3); padding: 8px 16px; border-radius: 20px; color: #8ab4ff; font-size: 0.85rem;'>📺 TV recommendations</span>
-                <span style='background: rgba(42, 74, 127, 0.3); padding: 8px 16px; border-radius: 20px; color: #8ab4ff; font-size: 0.85rem;'>🎥 Directors & cast</span>
-                <span style='background: rgba(42, 74, 127, 0.3); padding: 8px 16px; border-radius: 20px; color: #8ab4ff; font-size: 0.85rem;'>⭐ Ratings</span>
-            </div>
+        <div class="jack-hero">
+            <strong>Sci-fi film &amp; television</strong>
+            <h1>Ask Jack</h1>
+            <p>Find a movie, explore a sci-fi universe or ask about a cast member. Try an example in the sidebar to begin.</p>
         </div>
         """, unsafe_allow_html=True)
 

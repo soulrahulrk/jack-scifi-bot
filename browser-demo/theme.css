@@ -1,0 +1,142 @@
+:root {
+  color-scheme: dark;
+  --ink: #f8f7ff;
+  --muted: #bdc0db;
+  --line: #36334d;
+  --accent: #c3a7ff;
+  --panel: #141527e8;
+  --bg: #080915;
+  --on: #150f30;
+}
+body {
+  background: radial-gradient(ellipse at 68% 34%, #312152, transparent 58%), var(--bg);
+}
+main.wrap {
+  position: relative;
+  isolation: isolate;
+  max-width: 1090px;
+}
+canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.sky {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 27px 0 48px;
+}
+.planet {
+  position: absolute;
+  top: 18px;
+  right: 6%;
+  width: clamp(180px, 23vw, 310px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 62% 62%,
+    #100e21 34%,
+    #352153 55%,
+    #7354b8 65%,
+    #d6b9ff 70%,
+    #ffeeff
+  );
+  box-shadow:
+    -7px -7px 40px #8076ec96,
+    inset 5px 5px 14px #f1e6ff50;
+  z-index: -1;
+  mask-image: linear-gradient(black 15%, transparent 61%);
+}
+.sky h1 {
+  font-size: clamp(36px, 5vw, 65px);
+  margin: 14px 0;
+}
+.sky p {
+  max-width: 520px;
+  font-size: 17px;
+}
+.jack {
+  grid-template-columns: 1.15fr 1fr;
+}
+.jack h2 {
+  font-size: 21px;
+}
+.jack h2 svg,
+.between b {
+  color: var(--accent);
+}
+textarea {
+  width: 100%;
+  font-size: 19px;
+  min-height: 114px;
+  resize: vertical;
+  padding: 18px;
+  background: #0e0e1e;
+  border-radius: 13px;
+  border: 1px solid #454365;
+}
+.gate {
+  gap: 16px;
+}
+.gate p {
+  font-size: 14px;
+}
+.gate span {
+  border-radius: 50%;
+  padding: 9px;
+  flex-shrink: 0;
+}
+.ok {
+  color: #86f2d4;
+  background: #153335;
+}
+.fail {
+  color: #ffc398;
+  background: #3a2631;
+}
+.result {
+  padding: 17px;
+  border-radius: 14px;
+  font-size: 18px;
+}
+.prompts {
+  flex-wrap: wrap;
+}
+.prompts button {
+  font-size: 13px;
+  padding: 9px 14px;
+  border-radius: 22px;
+  background: var(--soft);
+  color: #e3d7ff;
+}
+.prompts button:hover {
+  background: #453468;
+}
+#score {
+  margin: 10px 0;
+}
+@media (max-width: 825px) {
+  .jack {
+    grid-template-columns: 1fr;
+  }
+  .sky {
+    padding: 24px 0 30px;
+  }
+  .planet {
+    right: -10%;
+    opacity: 0.5;
+  }
+  .sky p {
+    font-size: 15px;
+  }
+  .prompts {
+    gap: 6px;
+  }
+  .prompts button {
+    padding: 9px 11px;
+  }
+}
