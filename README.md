@@ -209,3 +209,11 @@ This generates reports on:
 - FAISS score distributions (what scores indicate relevance?)
 - Rejection rates by layer (are guardrails too strict/lenient?)
 - Query latency breakdown (where are the bottlenecks?)
+
+## Interactive browser demo
+
+[Open Jack · Sci-fi guardrails](https://portfoliork-gamma.vercel.app/demos/jack-rag-assistant.html)
+
+Explore two checks from Jack’s retrieval pipeline. Enter a question and simulate the top similarity score. This demo uses the project’s keyword list and score threshold without loading the movie index or language model.
+
+Open [the standalone HTML file](browser-demo/index.html) locally to try it offline. It runs entirely in the browser without a server, account or API key.

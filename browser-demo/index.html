@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jack · Sci-fi guardrails · Rahul Kadyan</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--t:#8bd3fb;--rule:#2d3040}
+body{background:radial-gradient(ellipse at 80% -20%,#292347,transparent 58%),#090a10;color:#f6f6fe;min-height:100vh;margin:0;font:16px/1.6 system-ui,sans-serif}
+main{width:min(1100px,89%);margin:auto;padding-bottom:65px}
+header,footer,.line{display:flex;align-items:center;gap:12px;justify-content:space-between}
+header{height:82px;border-bottom:1px solid var(--rule)}
+a{color:inherit;text-decoration:none;font-size:15px}
+a:hover{color:var(--t);text-decoration:underline}
+h1{font-size:clamp(34px,5vw,66px);letter-spacing:-.06em;line-height:1.1;margin:12px 0 18px}
+p,footer{color:#b7bbcb;max-width:730px;margin:0}
+small{display:block;color:var(--t);font:12px/1.5 monospace;text-transform:uppercase;letter-spacing:.1em}
+main>small{margin-top:55px}
+section{display:grid;grid-template-columns:2fr 3fr;gap:21px;margin:34px 0}
+form,article{background:#12141ef2;border:1px solid var(--rule);border-radius:20px;padding:clamp(20px,3vw,34px);min-width:0;overflow-wrap:anywhere}
+article{background:linear-gradient(150deg,color-mix(in srgb,var(--t) 9%,#141522),#10111a)}
+label{display:block;font-size:14px;margin-top:16px;color:#d3d4e2}
+select,input,textarea,button{display:block;max-width:100%;width:100%;border-radius:9px;font:inherit;color:inherit;background:#0c0d15;border:1px solid #393948;padding:10px;margin-top:6px;accent-color:var(--t)}
+textarea{resize:vertical;min-height:165px;font:14px/1.6 monospace}
+input[type=range]{padding:0;margin:14px 0;cursor:ew-resize}
+button{cursor:pointer;background:var(--t);color:#10131a;font-weight:650;margin-top:20px}
+button:hover{filter:brightness(1.15)}
+h2{margin:10px 0 16px;letter-spacing:-.04em;font-size:clamp(24px,3vw,38px);line-height:1.25}
+.line{flex-wrap:wrap;border-top:1px solid #ffffff20;padding:12px 0;color:#c8cbd9;font-size:15px}
+b{color:var(--t)}
+.chart{width:100%;display:block;margin:22px 0;background:repeating-linear-gradient(0deg,#ffffff12 0 1px,transparent 1px 25%)}
+footer{font-size:13px}
+@media(max-width:740px){section{grid-template-columns:1fr}main>small{margin-top:34px}header{height:66px}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="https://portfoliork-gamma.vercel.app/projects/jack-rag-assistant">← Case study</a><a href="https://github.com/soulrahulrk/jack-scifi-bot">GitHub source ↗</a></header>
+<small>Interactive demo &nbsp; / &nbsp; Retrieval</small><h1>Jack · Sci-fi guardrails</h1>
+<p>Explore two checks from Jack’s retrieval pipeline. Enter a question and simulate the top similarity score. This demo uses the project’s keyword list and score threshold without loading the movie index or language model.</p>
+<section>
+<form><small>Query</small><label>Question<input id="query" value="What are some movies like Interstellar?"></label><label>Simulated retrieval score<input id="score" type="range" min="0" max="100" value="72"></label></form>
+<article aria-live="polite"><small>Decision trace</small><div id="results"></div></article>
+</section>
+<footer>Runs in your browser. Inputs stay on this device and reset on reload.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const form=document.querySelector('form');
+const data=["3 body problem", "actor", "actress", "ai", "alien", "aliens", "altered carbon", "android", "annihilation", "apocalypse", "arrival", "artificial intelligence", "atlas", "avatar", "avengers", "award", "back to the future", "batman", "battlestar galactica", "best", "black hole", "black mirror", "blade runner", "box office", "budget", "captain america", "cast", "character", "characters", "cinema", "cinematic", "clone", "cloning", "colonization", "cryogenic", "cyberpunk", "cyborg", "dark knight", "dimension", "directed", "director", "doctor who", "dune", "dune part two", "dystopia", "dystopian", "ending", "episode", "episodes", "everything everywhere", "ex machina", "extraterrestrial", "fantastic four", "favorite", "film", "films", "foundation", "franchise", "furiosa", "future", "futuristic", "galaxy", "gravity", "guardians of the galaxy", "her", "hologram", "inception", "intergalactic", "interstellar", "invasion", "iron man", "jurassic park", "kaiju", "kingdom of the planet of the apes", "loki", "love death robots", "mad max", "mars", "matrix", "mecha", "mickey 17", "moon", "moon knight", "movie", "movies", "multiverse", "mutant", "mutation", "nope", "oscar", "parallel universe", "planet", "plot", "post-apocalyptic", "prequel", "produced", "producer", "quantum", "rating", "ratings", "rebel moon", "recommend", "recommendation", "release", "released", "review", "robot", "robots", "scene", "sci fi", "sci-fi", "science fiction", "scifi", "score", "screenplay", "season", "sequel", "series", "severance", "show", "shows", "silo", "simulation", "singularity", "soundtrack", "space", "spaceship", "spider-man", "star", "star trek", "star wars", "starring", "stars", "starship", "story", "storyline", "stranger things", "streaming", "suggest", "suggestion", "superhero", "superman", "superpowers", "tech", "technology", "teleportation", "television", "tenet", "terminator", "terraform", "the boys", "the creator", "the expanse", "the mandalorian", "the martian", "three body problem", "thunderbolts", "time travel", "top", "trailer", "trilogy", "tv", "twist", "ufo", "universe", "utopia", "virtual reality", "vr", "wandavision", "watch", "watched", "watchlist", "westworld", "wormhole", "worst", "writer", "written", "x-men"];
+const results=$('results');
+function add(tag,text,parent=results){
+ const el=document.createElement(tag);
+ el.textContent=text;parent.append(el);return el;
+}
+function line(label,value){
+ const row=add('div','');row.className='line';
+ add('span',label,row);add('b',value,row);
+}
+function choices(id,labels){
+ labels.forEach((label,i)=>$(id).add(new Option(label,i)));
+}
+function plot(series,index){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('viewBox','0 0 500 160');svg.setAttribute('class','chart');svg.setAttribute('aria-hidden','true');
+ const mx=Math.max(...series),mn=Math.min(...series);
+ const points=series.map((n,i)=>[8+484*i/Math.max(series.length-1,1),150-140*(n-mn)/(mx-mn||1)]);
+ const path=document.createElementNS(svg.namespaceURI,'polyline');
+ path.setAttribute('points',points.join(' '));path.setAttribute('stroke','var(--t)');path.setAttribute('stroke-width','2.5');path.setAttribute('fill','none');svg.append(path);
+ const dot=document.createElementNS(svg.namespaceURI,'circle');
+ dot.setAttribute('cx',points[index][0]);dot.setAttribute('cy',points[index][1]);dot.setAttribute('r','6');dot.setAttribute('fill','white');svg.append(dot);results.append(svg);
+}
+
+function update(){
+ results.replaceChildren();
+ const q=$('query').value.toLowerCase().replace(/[^a-z0-9 -]/g,' ');const matches=data.filter(k=>(' '+q+' ').includes(' '+k+' '));
+const score=+$('score').value/100;
+add('h2',!matches.length?'No keyword match':score<.35?'Low relevance':'Both checks passed');
+line('Matched terms',matches.join(', ')||'None');line('Minimum score','0.35');line('Simulated score',score.toFixed(2));
+add('p','The full assistant also checks title matches and embedding similarity before generating a response.');
+}
+form.onsubmit=e=>e.preventDefault();
+form.oninput=update;
+update();
+</script>
+</body></html>
