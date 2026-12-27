@@ -150,8 +150,8 @@ class SciFiRAG:
         Compress retrieved chunks to fit within token budget.
         
         Strategy:
-        1. Deduplicate by title (keep best scoring chunk per title OR best priority type)
-        2. Sort by chunk type priority (metadata > genre > plot_short > reception > plot_long)
+        1. Group by normalized title and year
+        2. Use retrieval score first and type priority to break ties
         3. Enforce MAX_CONTEXT_TOKENS limit
         
         Returns filtered list of chunks.
@@ -159,47 +159,34 @@ class SciFiRAG:
         if not retrieved:
             return []
         
-        # Group chunks by title
-        title_chunks: dict[str, list[dict]] = {}
-        for r in retrieved:
-            title = r["chunk"].get("title", "unknown")
-            if title not in title_chunks:
-                title_chunks[title] = []
-            title_chunks[title].append(r)
-        
-        # For each title, select best chunk based on priority then score
-        selected = []
-        for title, chunks in title_chunks.items():
-            # Sort by: chunk_type priority (ascending), then score (descending)
-            def sort_key(r):
-                chunk_type = r["chunk"].get("chunk_type", "plot_long")
-                try:
-                    priority = CHUNK_TYPE_PRIORITY.index(chunk_type)
-                except ValueError:
-                    priority = len(CHUNK_TYPE_PRIORITY)  # unknown types go last
-                return (priority, -r["score"])
-            
-            chunks_sorted = sorted(chunks, key=sort_key)
-            selected.append(chunks_sorted[0])  # best chunk for this title
-        
-        # Sort selected by score (highest first)
-        selected.sort(key=lambda r: -r["score"])
-        
-        # Enforce token limit (approximate: 1 token ≈ 4 chars)
+        # Keep remakes distinct. A metadata record must not displace a
+        # stronger plot match merely because its chunk type is preferred.
+        limit = MAX_CONTEXT_TOKENS * 4
+        if limit <= 0:
+            return []
+        def order(item):
+            kind = item["chunk"].get("chunk_type")
+            priority = (CHUNK_TYPE_PRIORITY.index(kind)
+                        if kind in CHUNK_TYPE_PRIORITY else len(CHUNK_TYPE_PRIORITY))
+            return (-item["score"], priority)
+
+        seen = set()
         compressed = []
-        total_chars = 0
-        char_limit = MAX_CONTEXT_TOKENS * 4
-        
-        for r in selected:
-            text_len = len(r["chunk"]["text"])
-            if total_chars + text_len <= char_limit:
-                compressed.append(r)
-                total_chars += text_len
-            elif not compressed:
-                # Always include at least one chunk (truncated if needed)
-                compressed.append(r)
+        for item in sorted(retrieved, key=order):
+            chunk = item["chunk"]
+            text = (chunk.get("text") or "").strip()
+            title = " ".join((chunk.get("title") or "").casefold().split())
+            key = (title or text, str(chunk.get("year") or ""))
+            if not text or key in seen:
+                continue
+            seen.add(key)
+            if len(text) > limit and compressed:
+                continue
+            excerpt = text[:limit]
+            compressed.append({**item, "chunk": {**chunk, "text": excerpt}})
+            limit -= len(excerpt)
+            if not limit:
                 break
-        
         return compressed
 
     def build_prompt(self, query: str, retrieved: list[dict],

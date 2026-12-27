@@ -217,3 +217,7 @@ This generates reports on:
 Explore two checks from Jack’s retrieval pipeline. Enter a question and simulate the top similarity score. This demo uses the project’s keyword list and score threshold without loading the movie index or language model.
 
 Open [the standalone HTML file](browser-demo/index.html) locally to try it offline. It runs entirely in the browser without a server, account or API key.
+
+### Retrieval checks
+
+Run `python -m unittest test_context` with NumPy and python-dotenv. These offline tests exercise context construction without loading model weights. Passage score comes first, then type priority. The title and year distinguish remakes when year is present. The text budget uses four characters per configured token. This is an estimate and excludes prompt framing. See [Haystack document joining](https://github.com/deepset-ai/haystack/blob/604d2963c/haystack/components/joiners/document_joiner.py) for a design reference.
