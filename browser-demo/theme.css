@@ -140,3 +140,44 @@ textarea {
     padding: 9px 11px;
   }
 }
+
+.film,
+.watch {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.film p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 6px 0;
+}
+.film h3 {
+  margin: 0;
+}
+.film button,
+.watch button {
+  background: transparent;
+  color: var(--accent);
+  font-size: 14px;
+  padding: 6px 0;
+  cursor: pointer;
+}
+.film button:hover,
+.watch button:hover {
+  text-decoration: underline;
+}
+.film .between {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.film small {
+  color: #90e1d5;
+}
+.jack {
+  align-items: start;
+}
+.watch .between {
+  gap: 10px;
+  margin-top: 8px;
+}

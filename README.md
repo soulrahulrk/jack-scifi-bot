@@ -212,9 +212,9 @@ This generates reports on:
 
 ## Interactive browser demo
 
-[Open Jack · Sci-fi guardrails](https://portfoliork-gamma.vercel.app/demos/jack-rag-assistant.html)
+[Open Jack · Sci-fi finder](https://portfoliork-gamma.vercel.app/demos/jack-rag-assistant.html)
 
-Explore two checks from Jack’s retrieval pipeline. Enter a question and simulate the top similarity score. This demo uses the project’s keyword list and score threshold without loading the movie index or language model.
+Explore 18 curated sci-fi films. Search by title or theme, inspect shared tags, follow similar titles and keep a session watchlist. The demo uses local text and tag matching. The full Python assistant uses a separate movie index and language model.
 
 Open [the standalone HTML file](browser-demo/index.html) locally to try it offline. It runs entirely in the browser without a server, account or API key.
 
